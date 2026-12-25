@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
+<title>Vistagen Therapeutics, Inc. (Nasdaq: VTGN) | Investor Relations Concept</title>
+<meta name="description" content="An independent design concept for the Vistagen (Nasdaq: VTGN) investor relations page. Not affiliated with Vistagen Therapeutics, Inc.; the official IR site is https://www.vistagen.com/investors/overview.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Brygada+1918:ital,wght@0,400..700;1,400..500&amp;family=Schibsted+Grotesk:wght@400..800&amp;family=Overpass+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+/* mc:tokens */
+:root{
+  /* palette.mjs --brand "#1a86ea,#0a1150" --strategy drenched  (drenched)
+     accent   #1a86ea oklch(0.616 0.176 252.3)
+     deep     #0a1150 oklch(0.228 0.113 269.1)
+     measured: white on --accent-ink 7.17:1, --accent-ink on --paper 6.96:1, --text-mid on --tint 5.67:1 */
+  --H: 252.3; --Hn: 269.1;
+  --accent:        oklch(0.616 0.176 252.3); /* bright: fills on light stock; text only on dark where --check proves >= 4.5; real */
+  --accent-lo:     oklch(0.616 0.176 252.3 / 0.14);
+  --accent-lt:     oklch(0.86 0.070 252.3); /* bright accent ON dark surfaces */
+  --accent-ink:    oklch(0.46 0.139 252.3); /* TEXT, links, primary-button background */
+  --accent-ink-d:  oklch(0.40 0.120 252.3); /* hover */
+  --ink:           oklch(0.26 0.030 269.1); /* headings */
+  --deep:          oklch(0.228 0.113 269.1); /* permanently dark band; real */
+  --paper:         oklch(0.99 0.004 269.1);
+  --card:          oklch(0.996 0.001 269.1);
+  --tint:          oklch(0.965 0.017 252.3); /* .sec-tint band, concept note, card interiors */
+  --tint-2:        oklch(0.91 0.035 252.3); /* borders, ghost outlines, the darker of two light bands */
+  --text:          oklch(0.31 0.030 269.1);
+  --text-mid:      oklch(0.49 0.030 269.1);
+  --line:          oklch(0.30 0.010 269.1 / 0.13);
+  --line-d:        oklch(0.98 0.009 252.3 / 0.14);
+  /* surface-slot defaults (foundation surface block); retune in surface.css */
+  --sheet-edge:    oklch(0.40 0.120 252.3 / 0.26);
+  --blind:         oklch(1.00 0.000 0 / 0.5);
+  --blind-k:       oklch(1.00 0.000 0 / 0.85);
+  --sheet-neg:     oklch(0.98 0.009 252.3 / 0.05);
+  --serif:         'Brygada 1918', Georgia, serif;
+  --sans:          'Schibsted Grotesk', system-ui, sans-serif;
+  --mono:          'Overpass Mono', ui-monospace, monospace;
+  --wrap: 1140px; --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* mc:substrate 9576b9be1505 */
+/* mediaconsole substrate: inlined by scripts/scaffold.mjs, identical on every page. Never edit or retype it;
+   override in page/layer.css or page/surface.css (both load after it). Band: all. Hue-parametric: colours are
+   tokens or oklch(... var(--Hn)). Integrity: opaque nav, content visible without JS, print and forced-colors safe. */
+:where(:root){--wrap:1140px;--ease:cubic-bezier(0.22, 1, 0.36, 1)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;scroll-padding-top:88px}
+body{font-family:var(--sans);color:var(--text);background:var(--paper);font-size:16px;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none} img,svg{display:block;max-width:100%} button{font:inherit;cursor:pointer}
+::selection{background:var(--accent-lt);color:var(--deep)}
+:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px;border-radius:2px}
+.sec-dark :focus-visible,.snapshot :focus-visible,footer :focus-visible{outline-color:var(--accent-lt)}
+.wrap{width:min(var(--wrap),100% - 44px);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:200;background:var(--deep);color:#fff;padding:10px 16px;border-radius:6px;font-size:.85rem;transition:top .2s var(--ease)}
+.skip-link:focus{top:12px}
+.concept-note{background:var(--tint);color:var(--accent-ink-d);font-size:.78rem;text-align:center;padding:8px 16px;position:relative;z-index:101}
+.concept-note a{color:inherit;font-weight:600;text-decoration:underline}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.01em;color:var(--ink)}
+h1{font-size:clamp(2.35rem,5.3vw,4rem)} h2{font-size:clamp(1.7rem,3.4vw,2.5rem)} h3{font-size:clamp(1.15rem,2vw,1.4rem)}
+p{max-width:68ch}
+.eyebrow{font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-ink);display:inline-flex;align-items:center;gap:9px;margin-bottom:16px}
+.eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.lead{font-size:clamp(1.08rem,1.7vw,1.3rem);line-height:1.55;color:var(--text-mid)}
+/* four house buttons: primary + ghost on light stock, primary-light + ghost-light on dark stock.
+   Text on dark uses --accent-lt, never --accent (D16: --accent may be a mid-L real brand colour; it is a fill). */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:11px 22px;border-radius:8px;font-family:var(--sans);font-size:.82rem;font-weight:600;letter-spacing:.02em;border:1.5px solid transparent;background:transparent;transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease)}
+.btn:hover{transform:translateY(-1px)} .btn .arw{font-family:var(--mono);transition:transform .2s var(--ease)} .btn:hover .arw{transform:translateX(3px)}
+.btn-primary{background:var(--accent-ink);color:#fff} .btn-primary:hover{background:var(--accent-ink-d)}
+.btn-ghost{border-color:var(--tint-2);color:var(--accent-ink)} .btn-ghost:hover{background:var(--tint);border-color:var(--accent-ink)}
+.btn-primary-light{background:var(--accent-lt);color:var(--deep)} .btn-primary-light:hover{background:var(--tint)}
+.btn-ghost-light{border-color:oklch(0.98 0.01 var(--Hn)/.4);color:#fff} .btn-ghost-light:hover{background:oklch(0.98 0.01 var(--Hn)/.1)}
+/* nav: opaque by rule (no translucency, no blur); markup is emitted by scaffold.mjs from page.json */
+.site-nav{position:sticky;top:0;z-index:100;background:var(--paper);border-bottom:1px solid var(--line);transition:box-shadow .3s var(--ease)}
+.site-nav.scrolled{box-shadow:0 6px 24px oklch(0.3 0.02 var(--Hn)/.07)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.nav-brand{display:flex;align-items:center;gap:12px;min-height:44px;min-width:0}
+.nav-logo{display:flex;align-items:center;flex:none}
+.nav-logo img{height:26px;width:auto}
+.nav-name{font-family:var(--serif);font-size:1.2rem;line-height:1.1;color:var(--ink)}
+.nav-tick{font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;color:var(--text-mid);border:1px solid var(--line);border-radius:5px;padding:4px 8px}
+.nav-links{display:flex;align-items:center;gap:24px;list-style:none}
+.nav-links a:not(.btn){font-size:.86rem;font-weight:500;color:var(--text-mid);transition:color .2s var(--ease)}
+.nav-links a:not(.btn):hover{color:var(--accent-ink)}
+.nav-links a.active{color:var(--ink);text-decoration:underline;text-underline-offset:7px;text-decoration-color:var(--accent);text-decoration-thickness:2px}
+.nav-burger{display:none;flex-direction:column;gap:5px;width:44px;height:44px;align-items:center;justify-content:center;background:none;border:none}
+.nav-burger span{width:22px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s var(--ease),opacity .2s}
+.nav-burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+/* bands: FLAT FILLS, the floor only; page/surface.css must override them (verify FAILs flat pages) */
+main{display:block;overflow-x:clip}   /* a translated reveal or wide motif can never widen the page */
+main>section{padding:clamp(56px,8vw,104px) 0}
+.sec-white{background:var(--paper)} .sec-tint{background:var(--tint)}
+.sec-dark{background:var(--deep);color:oklch(0.9 0.008 var(--Hn))}
+.sec-dark h1,.sec-dark h2,.sec-dark h3{color:#fff} .sec-dark .eyebrow{color:var(--accent-lt)} .sec-dark .eyebrow::before{background:var(--accent)}
+.sec-dark .lead{color:oklch(0.86 0.01 var(--Hn))}
+.sec-head{max-width:660px;margin-bottom:clamp(36px,5vw,56px)} .sec-head p{margin-top:14px}
+/* data sits on its own plate: table.fin cells are transparent, never paint a band behind figures */
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table.fin{width:100%;border-collapse:collapse;min-width:540px;font-size:.92rem}
+table.fin caption{text-align:left;font-family:var(--mono);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--text-mid);padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card)}
+table.fin th,table.fin td{text-align:left;padding:14px 20px;border-bottom:1px solid var(--line)}
+table.fin tbody tr:last-child td{border-bottom:none}
+table.fin td.num{font-family:var(--mono);text-align:right;color:var(--ink);font-weight:500}
+table.fin thead th{font-weight:700;color:var(--ink);background:var(--card)}
+footer{background:var(--deep);color:oklch(0.76 0.008 var(--Hn));padding:56px 0 28px}
+.fls{padding:32px 0 0;font-size:.78rem;line-height:1.7;color:oklch(0.68 0.008 var(--Hn));max-width:98ch} .fls b{color:oklch(0.85 0.01 var(--Hn))}
+.fls a{color:inherit;text-decoration:underline} .fls+.fls{padding-top:14px}
+.market-note{padding-top:18px;margin-top:18px;border-top:1px solid var(--line-d);font-size:.72rem;line-height:1.7;color:oklch(0.68 0.008 var(--Hn))}
+/* reveal: hidden only once motion.js has set html.js, so no-JS and JS failure show everything.
+   Direction variants set --reveal-from (components/motion-extra.css); stagger with style="--d:.08s". */
+.reveal{transition:opacity .65s var(--ease),transform .65s var(--ease);transition-delay:var(--d,0s)}
+.js .reveal:not(.in){opacity:0;transform:var(--reveal-from,translateY(20px))}
+/* motif pause: motion.js toggles .paused on #hero-motif off-screen, in a hidden tab, or via [data-motif-toggle] */
+.paused,.paused::before,.paused::after,.paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}
+@media (max-width:900px){
+  .nav-burger{display:flex}
+  .nav-links{position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:2px;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 22px 20px;opacity:0;transform:translateY(-10px);visibility:hidden;pointer-events:none;transition:opacity .28s var(--ease),transform .28s var(--ease),visibility .28s;box-shadow:0 16px 30px oklch(0.3 0.02 var(--Hn)/.08)}
+  .nav-links.open{opacity:1;transform:none;visibility:visible;pointer-events:auto}
+  .nav-links li{width:100%} .nav-links a:not(.btn){display:block;padding:12px 0} .nav-links .btn{margin-top:10px;display:inline-flex}
+}
+@media (max-width:768px){ .footer-links a,.contact-col a{min-height:44px;display:flex;align-items:center} }   /* 44px tap targets; (0,1,1) so layer.css can restyle */
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important}
+  .reveal{transition:none} .js .reveal:not(.in){opacity:1;transform:none}
+  .btn:hover{transform:none} [class*="motif"]{animation:none!important} [data-motif-toggle]{display:none}
+}
+/* print (D12): decoration off, every reveal shown, dark bands re-inked dark-on-white (backgrounds may not print).
+   A custom dark band must carry .sec-dark so this, its focus ring and its heading colour all apply. */
+@media print{
+  *,*::before,*::after{background-image:none!important;box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
+  .site-nav{position:static} .nav-burger,.skip-link,[data-motif-toggle]{display:none!important}
+  .js .reveal:not(.in){opacity:1!important;transform:none!important}
+  .sec-dark,.sec-dark *,.hero,.hero *,.snapshot,.snapshot *,footer,footer *{background-color:transparent!important;color:#111!important;border-color:#bbb!important}
+  .sec-white,.sec-tint,.sec-dark,footer{background-color:#fff!important;border-top:1px solid #bbb}
+  .btn{background:transparent!important;color:#111!important;border-color:#111!important}
+  .table-scroll{overflow:visible;background:#fff!important}
+  main>section{padding:28px 0}
+}
+/* forced colors: the UA repaints every band to Canvas, so bands get a system seam instead */
+@media (forced-colors:active){
+  .sec-white,.sec-tint,.sec-dark,footer{background-image:none;border-top:1px solid CanvasText}
+  .btn{border-color:ButtonText}
+  .nav-burger span{forced-color-adjust:none;background:CanvasText}
+  .table-scroll{border-color:CanvasText}
+}
+/* mc:nav (computed: the listing chip stops fitting beside logo + burger) */
+@media (max-width:339px){.nav-tick{display:none}}
+/* mc:layer */
+/* Vistagen: magazine grid, drenched in the company's blue and neuron navy */
+:root{--blue:oklch(0.616 0.176 252.3);--field:var(--accent-ink);--on-deep:oklch(0.88 0.03 255)}
+h1,h2,h3{text-wrap:balance} p{text-wrap:pretty}
+h2{font-size:clamp(2rem,3.8vw,3rem)}
+sup.fn{font-family:var(--mono);font-size:.62em;line-height:0;margin-left:1px}
+sup.fn a{text-decoration:none;color:var(--accent-ink);padding:2px 1px}
+.sec-dark sup.fn a,.field sup.fn a,.hero sup.fn a,footer sup.fn a{color:var(--accent-lt)}
+
+/* nav: the company's white wordmark on its navy */
+.site-nav{background:var(--deep);border-bottom:1px solid oklch(1 0 0 / .1)}
+.nav-inner img{height:36px;width:auto}
+.nav-links a:not(.btn){color:var(--on-deep)} .nav-links a:not(.btn):hover{color:#fff}
+.nav-links a.active{color:#fff;text-decoration-color:var(--blue)}
+.site-nav .btn-primary{background:#fff;color:var(--deep)} .site-nav .btn-primary:hover{background:var(--tint)}
+.nav-burger span{background:#fff}
+.site-nav :focus-visible{outline-color:var(--accent-lt)}
+@media (max-width:900px){.nav-links{background:var(--deep);border-bottom:1px solid oklch(1 0 0 / .1)}}
+@media (min-width:901px){.nav-links{gap:20px}}
+
+.btn-primary-light{background:#fff;color:var(--deep)} .btn-primary-light:hover{background:var(--tint)}
+.btn-ghost-light{border-color:oklch(1 0 0 / .45)}
+
+/* hero: full neuron plate, headline set low, proof strip as magazine cells */
+.hero{position:relative;padding:0;overflow:hidden;isolation:isolate}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 50%;z-index:-2}
+.hero::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,oklch(0.17 0.1 269 / .94) 0,oklch(0.19 0.11 269 / .86) 46%,oklch(0.2 0.12 269 / .25) 74%,oklch(0.2 0.12 269 / 0) 100%),linear-gradient(0deg,oklch(0.17 0.1 269 / .92) 0,oklch(0.17 0.1 269 / 0) 40%)}
+.hero-in{padding-top:clamp(64px,10vw,132px);padding-bottom:clamp(40px,5vw,64px)}
+.hero h1{color:#fff;font-size:clamp(2.6rem,6vw,4.9rem);max-width:13.5em;width:min(100%,780px);line-height:1.02;font-weight:500}
+.hero .eyebrow{color:var(--accent-lt)}
+.hero-sub{color:var(--on-deep);font-size:clamp(1.05rem,1.5vw,1.22rem);line-height:1.6;max-width:56ch;margin-top:22px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.proofs{list-style:none;display:grid;grid-template-columns:.8fr 1fr 1.3fr;border-top:1px solid oklch(1 0 0 / .24)}
+.proofs li{padding:24px 28px 34px 0;display:flex;flex-direction:column;gap:6px}
+.proofs li+li{border-left:1px solid oklch(1 0 0 / .24);padding-left:28px}
+.proofs b{font-family:var(--serif);font-weight:500;font-size:clamp(2.2rem,3.8vw,3.2rem);color:#fff;line-height:1}
+.proofs span{color:var(--on-deep);font-size:.95rem;max-width:34ch}
+
+/* two-column section heads */
+.intro-2{display:grid;grid-template-columns:5fr 6fr;gap:clamp(24px,5vw,72px);align-items:end;margin-bottom:clamp(30px,4vw,48px)}
+.intro-2 .eyebrow{margin-bottom:12px}
+
+/* signature: the nose-to-brain pathway */
+.path{background:var(--deep);border-radius:14px;padding:clamp(18px,3vw,36px);color:var(--on-deep);position:relative;overflow:hidden}
+.path::before{content:'';position:absolute;inset:0;background:radial-gradient(60% 70% at 88% 34%,oklch(0.5 0.19 262 / .55),transparent 70%),radial-gradient(44% 60% at 10% 40%,oklch(0.45 0.17 262 / .38),transparent 70%)}
+.path>*{position:relative}
+.nx{width:100%;height:auto;max-width:none;overflow:visible}
+.nx-cell path{fill:none;stroke:oklch(0.66 0.16 255);stroke-width:2.2;stroke-linecap:round}
+.nx-cell path.nx-fine{stroke-width:1.1;opacity:.75}
+.nx-tip{fill:oklch(0.86 0.07 252)}
+.nx-axon{fill:none;stroke:oklch(0.66 0.16 255);stroke-width:5;opacity:.55;stroke-linecap:round}
+.nx-motif-pulse{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-dasharray:46 1000;stroke-dashoffset:-310;animation:nx-run 4.6s linear infinite}
+@keyframes nx-run{from{stroke-dashoffset:46}to{stroke-dashoffset:-1000}}
+.nx-motif-glow{fill:none;stroke:oklch(0.86 0.07 252 / .28);stroke-width:18;stroke-linecap:round;stroke-dasharray:46 1000;stroke-dashoffset:-310;animation:nx-run 4.6s linear infinite}
+.nx-soma{fill:oklch(0.5 0.18 258);stroke:oklch(0.86 0.07 252);stroke-width:2}
+.nx-motif-halo{fill:none;stroke:oklch(0.86 0.07 252);stroke-width:1.5;opacity:.3;transform-box:fill-box;transform-origin:center;animation:nx-halo 3.6s ease-in-out infinite}
+@keyframes nx-halo{50%{opacity:.75;transform:scale(1.12)}}
+.nx-motif-spray circle{fill:oklch(0.86 0.07 252)}
+.nx-motif-spray{animation:nx-spray 2.3s ease-in-out infinite}
+@keyframes nx-spray{50%{opacity:.35;transform:translateX(10px)}}
+.nx-n{font-family:var(--mono);font-size:30px;font-weight:600;fill:#fff}
+#path-motif.paused [class*="motif"]{animation-play-state:paused}
+.path-steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:0;counter-reset:s}
+.path-steps li{padding:0 14px;text-align:center}
+.path-steps h3{color:#fff;font-size:1.22rem;margin-bottom:6px}
+.path-steps p{font-size:.92rem;line-height:1.55;margin-inline:auto;max-width:26ch}
+.path figcaption{font-family:var(--mono);font-size:.74rem;text-align:center;margin-top:24px;padding-top:16px;border-top:1px solid oklch(1 0 0 / .16)}
+.traits{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px);margin-top:clamp(30px,4vw,48px)}
+.traits li{border-top:2px solid var(--blue);padding-top:16px}
+.traits h3{margin-bottom:8px}
+.traits p{font-size:.95rem;color:var(--text-mid)}
+
+/* split bands: a mass side and a text side meeting on the seam */
+.split{display:grid;grid-template-columns:1fr 1fr;padding:0;overflow:clip}
+.half{min-width:0;padding:clamp(56px,7vw,96px) 0}
+.half-in{width:min(540px,100% - 44px);margin-inline:auto}
+.split .half:last-child .half-in{margin-left:clamp(22px,4vw,56px);margin-right:max(22px,100% - 570px - clamp(22px,4vw,56px))}
+.field{background:var(--field);color:#fff;background-image:radial-gradient(90% 60% at 0% 100%,oklch(0.25 0.12 265 / .85),transparent 70%),radial-gradient(70% 45% at 100% 0%,oklch(0.55 0.16 252 / .5),transparent 70%)}
+.field .half-in{margin-left:max(22px,100% - 540px - clamp(22px,4vw,56px));margin-right:clamp(22px,4vw,56px)}
+.field .eyebrow{color:#fff} .field .eyebrow::before{background:#fff}
+.field p{margin-top:18px;color:#fff}
+.field .big{font-family:var(--serif);font-size:clamp(1.7rem,2.8vw,2.4rem);line-height:1.18;margin-top:0;max-width:17ch}
+.field .big span{display:block;font-size:clamp(5rem,11vw,9.4rem);line-height:.95;letter-spacing:-.02em;margin-bottom:10px}
+.field .big .tl{font-style:normal;font-size:.45em;vertical-align:.45em;margin-right:4px}
+.field{display:flex;flex-direction:column;justify-content:center}
+.field .pull{font-family:var(--serif);font-style:italic;font-size:1.45rem;line-height:1.35;border-top:1px solid oklch(1 0 0 / .4);padding-top:24px;margin-top:30px}
+.field sup.fn a{color:#fff}
+.record{list-style:none;margin-top:26px}
+.record li{border-top:1px solid var(--tint-2);padding:16px 0}
+.record li.met{border-top:2px solid var(--accent-ink)}
+.rec-h{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px;max-width:none}
+.rec-h b{font-family:var(--serif);font-size:1.25rem;color:var(--ink);font-weight:600}
+.rec-h span{font-family:var(--mono);font-size:.74rem;color:var(--text-mid)}
+.rec-h em{margin-left:auto;font-style:normal;font-size:.8rem;font-weight:700;color:var(--ink)}
+.met .rec-h em{color:var(--accent-ink)}
+.record li p+p{font-size:.93rem;margin-top:5px}
+.half h2+p{margin-top:14px}
+.rec-safe{font-size:.93rem;border-top:1px solid var(--tint-2);padding-top:16px}
+
+/* everyday: copy beside the chart */
+.every{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,5vw,72px);align-items:stretch}
+.every-copy p{margin-top:16px;color:var(--on-deep)}
+.every-copy h2+p{margin-top:22px}
+.lsas{display:flex;flex-direction:column;min-width:0}
+.lsas figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;color:#fff;font-size:.95rem}
+.key{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:var(--mono);font-size:.74rem;color:var(--on-deep)}
+.key i{width:12px;height:12px;border-radius:2px;margin-left:8px}
+.k3,.b3{background:oklch(0.62 0.17 253)} .k4,.b4{background:oklch(0.88 0.07 250)}
+.bars{list-style:none;flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,2.4vw,30px);margin-top:26px;min-height:340px}
+.bars li{display:flex;flex-direction:column;min-width:0}
+.pair{flex:1;display:flex;align-items:flex-end;gap:5px;border-bottom:1px solid oklch(1 0 0 / .45);padding-top:28px}
+.bar{flex:1;position:relative;height:calc(var(--v) / 31.4 * 100%);border-radius:4px 4px 0 0}
+.bar em{position:absolute;left:0;right:0;bottom:calc(100% + 6px);text-align:center;font-style:normal;font-family:var(--mono);font-size:.88rem;color:#fff;background:var(--deep);width:max-content;margin-inline:auto;padding:0 3px;border-radius:3px}
+.bars p{text-align:center;font-family:var(--mono);font-size:.76rem;margin-top:10px;color:var(--on-deep)}
+.lsas-note{font-size:.82rem;color:var(--on-deep);margin-top:18px;max-width:none}
+
+/* phase 3 */
+.photo{margin:0;padding:0;position:relative;min-height:420px}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#phase3 .half h2+p{margin-top:18px}
+.design-h{margin-top:30px;margin-bottom:6px}
+.design div{display:grid;grid-template-columns:92px 1fr;gap:14px;border-top:1px solid var(--line);padding:11px 0}
+.design dt{font-family:var(--mono);font-size:.76rem;color:var(--accent-ink);padding-top:3px}
+.design dd{font-size:.95rem}
+.caveat{font-size:.86rem;color:var(--text-mid);margin-top:8px}
+blockquote{margin-top:28px;border-top:2px solid var(--blue);padding-top:18px}
+blockquote p{font-family:var(--serif);font-style:italic;font-size:1.3rem;line-height:1.4;color:var(--ink)}
+cite{display:block;font-style:normal;font-family:var(--mono);font-size:.76rem;color:var(--text-mid);margin-top:10px}
+
+/* pipeline */
+.pipe{background:var(--card);border-radius:14px;padding:8px clamp(18px,2.6vw,32px)}
+.pipe ul,.more ul{list-style:none}
+.pipe-head,.pipe li{display:grid;grid-template-columns:230px 1fr;column-gap:28px}
+.pipe-head{padding:14px 0 10px;font-family:var(--mono);font-size:.72rem;color:var(--text-mid)}
+.pipe-head .ph{display:grid;grid-template-columns:repeat(4,1fr)}
+.pipe-head i{font-style:normal;text-align:center}
+.pipe li{border-top:1px solid var(--line);padding:20px 0;row-gap:10px}
+.cand{grid-row:span 2} .cand h3{color:var(--accent-ink);font-size:1.45rem} .cand p{font-size:.93rem;line-height:1.45;margin-top:4px}
+.track{position:relative;height:22px;align-self:center;background-image:linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:25% 100%;background-color:var(--tint)}
+.track .fill{position:absolute;left:0;top:0;bottom:0;background:var(--blue);clip-path:polygon(0 0,calc(100% - 11px) 0,100% 50%,calc(100% - 11px) 100%,0 100%)}
+.f3{width:92%} .f2{width:68%}
+.track b{position:absolute;left:12px;top:0;line-height:22px;font-family:var(--mono);font-size:.74rem;color:var(--deep);font-weight:600}
+.res{font-size:.93rem;max-width:none}
+.more{margin-top:clamp(32px,4vw,48px)}
+.more ul{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px);margin-top:18px}
+.more li{border-top:1px solid var(--tint-2);padding-top:14px}
+.more li b{display:block;font-family:var(--serif);font-size:1.3rem;color:var(--ink);font-weight:600}
+.more li span{display:block;font-family:var(--mono);font-size:.74rem;color:var(--accent-ink);margin:2px 0 8px}
+.more li p{font-size:.93rem}
+.pipe-note{margin-top:28px;font-size:.93rem;max-width:none;column-count:1}
+
+/* team */
+.team-copy{display:grid;grid-template-columns:5fr 6fr;gap:14px clamp(24px,5vw,72px);align-items:end;margin-bottom:clamp(30px,4vw,44px)}
+.team-copy .eyebrow{margin-bottom:12px}
+.team-copy>div+div p{color:var(--on-deep);max-width:none}
+.team-copy>div+div p+p{margin-top:12px}
+.people{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,2vw,24px)}
+.people img{width:100%;height:auto;aspect-ratio:480/504;object-fit:cover;border-radius:10px}
+.people h3{color:#fff;font-size:1.15rem;margin-top:12px}
+.people p{font-size:.88rem;color:var(--on-deep)}
+
+/* investors: intro and table beside a navy action panel, announcements full width */
+table.fin{min-width:0}
+table.fin th[scope=row]{font-weight:500;color:var(--text)}
+table.fin th.num,table.fin td.num{text-align:right;width:20%}
+table.fin tbody tr:last-child th{border-bottom:none}
+.inv-top{display:grid;grid-template-columns:8fr 4fr;gap:clamp(28px,4vw,56px);align-items:stretch}
+.inv-main{min-width:0}
+.inv-main .lead{margin-top:16px;margin-bottom:30px}
+.table-note{margin-top:14px;max-width:none;font-size:.95rem}
+.act{min-width:0;background:var(--deep);color:var(--on-deep);border-radius:14px;padding:clamp(24px,2.6vw,36px);display:flex;flex-direction:column;background-image:radial-gradient(90% 50% at 100% 0%,oklch(0.46 0.19 262 / .7),transparent 70%)}
+.act h3{color:#fff;font-size:1.6rem}
+.act-btns{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+.act-btns .btn{justify-content:center}
+.act :focus-visible{outline-color:var(--accent-lt)}
+.act-list,.news ul{list-style:none}
+.act-list{margin-top:26px}
+.act-list li{border-top:1px solid oklch(1 0 0 / .18)}
+.act-list a{display:flex;align-items:center;min-height:54px;color:#fff;font-weight:600}
+.act-list a:hover{text-decoration:underline}
+.addr{font-size:.86rem;margin-top:auto;padding-top:28px}
+.news{margin-top:clamp(40px,5vw,60px)}
+.news ul{margin-top:14px}
+.news li{display:grid;grid-template-columns:150px 1fr;gap:16px;border-top:1px solid var(--line);padding:16px 0}
+.news time{font-family:var(--mono);font-size:.76rem;color:var(--text-mid);padding-top:3px}
+.news a{font-weight:500;line-height:1.45} .news a:hover{color:var(--accent-ink);text-decoration:underline}
+
+/* footer */
+.foot-top{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:center;margin-bottom:34px}
+.foot-logo{width:150px;height:auto}
+.footer-links{display:flex;flex-wrap:wrap;gap:8px 26px;max-width:none}
+.footer-links a{font-size:.88rem;text-decoration:underline;text-underline-offset:4px}
+.sources-wrap{border-top:1px solid var(--line-d);padding-top:24px}
+.sources-h{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+.sources{columns:2;column-gap:40px;padding-left:20px;font-size:.78rem;line-height:1.6}
+.sources li{break-inside:avoid;margin-bottom:7px;scroll-margin-top:96px}
+.sources a{text-decoration:underline;text-underline-offset:2px}
+
+@media (max-width:900px){
+  .split,.every,.intro-2,.inv-top{grid-template-columns:1fr}
+  .half{padding:52px 0}
+  .split .half:last-child .half-in,.field .half-in,.half-in{width:auto;max-width:620px;margin-inline:22px}
+  .photo{min-height:0;aspect-ratio:3/2}
+  .intro-2{gap:12px}
+  .team-copy{grid-template-columns:1fr}
+  .people{grid-template-columns:1fr 1fr}
+  .traits,.more ul{grid-template-columns:1fr}
+  .path-steps{grid-template-columns:1fr 1fr;gap:22px 0}
+  .pipe-head{display:none}
+  .pipe li{grid-template-columns:1fr}
+  .cand{grid-row:auto}
+  .pipe li:first-child{border-top:none}
+  .sources{columns:1}
+  .hero-img{object-position:74% 50%}
+  .hero::before{background:linear-gradient(0deg,oklch(0.17 0.1 269 / .94) 0,oklch(0.18 0.11 269 / .84) 60%,oklch(0.19 0.11 269 / .55) 100%)}
+  .proofs{grid-template-columns:1fr}
+  .proofs li{padding:18px 0;gap:4px}
+  .proofs li+li{border-left:none;border-top:1px solid oklch(1 0 0 / .24);padding-left:0}
+  .bars{min-height:280px;gap:8px}
+  .bar em{font-size:.76rem}
+  .pair{gap:2px}
+  .news li{grid-template-columns:1fr;gap:4px}
+  table.fin th,table.fin td{padding:12px 10px;font-size:.88rem}
+  .rec-h em{margin-left:0;flex-basis:100%;margin-top:2px}
+  .field{display:block}
+}
+@media (max-width:768px){.footer-links a,.sources a{min-height:32px}}
+@media (prefers-reduced-motion:reduce){.nx-motif-pulse,.nx-motif-glow{stroke-dashoffset:-310}}
+
+/* nav chip and arrow on navy */
+.nav-tick{color:var(--on-deep);border-color:oklch(1 0 0 / .35)}
+.site-nav .btn .arw{font-size:0} .site-nav .btn .arw::after{content:'\2197';font-size:.9rem}
+.nw{white-space:nowrap}
+.path sup.fn a{color:var(--accent-lt)}
+.key>span{display:inline-flex;align-items:center;gap:8px;margin-left:8px} .key i{margin-left:0}
+.path-steps li{counter-increment:s}
+.path-steps h3::before{content:counter(s,decimal-leading-zero);display:block;font-family:var(--mono);font-size:.74rem;color:var(--accent-lt);margin-bottom:4px}
+@media (min-width:901px){.path-steps h3::before{content:none}}
+@media (max-width:480px){.hero h1{font-size:clamp(2rem,9.3vw,2.5rem)}}
+/* mc:surface */
+/* stocks derived from the neuron plates: synaptic light fields, axon-thin rules */
+:root{--sheet-edge:oklch(0.46 0.139 252.3 / .2);--blind:oklch(1 0 0 / .55);--blind-k:oklch(1 0 0 / .85);--sheet-neg:oklch(0.98 0.009 252.3 / .05)}
+.sec-white{background-color:var(--paper);background-image:linear-gradient(to bottom,var(--tint) 0,var(--paper) 240px),linear-gradient(var(--sheet-edge),var(--sheet-edge)),linear-gradient(var(--sheet-edge),var(--sheet-edge));background-size:auto,1px 100%,1px 100%;background-position:0 0,11px 0,calc(100% - 11px) 0;background-repeat:no-repeat}
+.sec-tint{background-color:var(--tint);background-image:repeating-linear-gradient(to bottom,var(--blind) 0 1px,transparent 1px 24px),radial-gradient(50% 40% at 100% 0%,var(--blind-k),transparent 70%)}
+#fasedienol.sec-tint{background-image:radial-gradient(60% 40% at 100% 100%,var(--blind-k),transparent 70%),linear-gradient(to right,var(--tint) 0,var(--paper) 100%)}
+#everyday{background-color:var(--deep);background-image:radial-gradient(55% 60% at 100% 0%,oklch(0.44 0.19 262 / .55),transparent 70%),radial-gradient(45% 55% at 0% 100%,oklch(0.4 0.17 262 / .45),transparent 70%),repeating-linear-gradient(to right,var(--sheet-neg) 0 1px,transparent 1px 96px)}
+#team{background-color:var(--deep);background-image:radial-gradient(60% 50% at 0% 0%,oklch(0.42 0.18 262 / .5),transparent 70%),repeating-linear-gradient(to bottom,var(--sheet-neg) 0 1px,transparent 1px 28px)}
+#investors{background-image:linear-gradient(to bottom,var(--tint) 0,var(--paper) 300px),radial-gradient(40% 30% at 100% 100%,oklch(0.616 0.176 252.3 / .08),transparent 70%)}
+footer{background-image:radial-gradient(60% 50% at 100% 0%,oklch(0.36 0.15 264 / .5),transparent 70%),linear-gradient(to bottom,transparent,oklch(0.18 0.08 269))}
+.table-scroll{background:var(--card)}
+@media print{.sec-white,.sec-tint,.sec-dark,#everyday,#team,#investors,footer,.path::before{background-image:none}}
+@media (forced-colors:active){.hero::before{background:oklch(0 0 0 / .7)}.bar,.fill{forced-color-adjust:none}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="concept-note">Independent design concept. Not affiliated with Vistagen Therapeutics, Inc. Official investor relations: <a href="https://www.vistagen.com/investors/overview" target="_blank" rel="noopener">vistagen.com/investors</a></div>
+
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="nav-brand" href="#hero"><span class="nav-logo"><img src="img/logo.svg" alt="Vistagen" width="254" height="68"></span><span class="nav-tick">Nasdaq: VTGN</span></a>
+    <nav aria-label="Primary">
+      <button class="nav-burger" id="nav-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#approach">Science</a></li>
+        <li><a href="#fasedienol">Fasedienol</a></li>
+        <li><a href="#phase3">Phase 3</a></li>
+        <li><a href="#pipeline">Pipeline</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#investors">Investors</a></li>
+        <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001411685&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener">SEC filings</a></li>
+        <li><a class="btn btn-primary" href="https://www.vistagen.com/news/presentations?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=vistagen-ir-2026-12&amp;utm_content=nav" target="_blank" rel="noopener">Presentation <span class="arw" aria-hidden="true">-&gt;</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section id="hero" class="sec-dark hero">
+  <img class="hero-img" src="img/neuron-hero.jpg" alt="Rendered neurons firing in deep blue, from Vistagen's website" width="1728" height="600" fetchpriority="high">
+  <div class="wrap hero-in">
+    <p class="eyebrow">Late clinical-stage biopharmaceutical</p>
+    <h1>Pioneering neuroscience with <span class="nw">nose-to-brain</span> neurocircuitry</h1>
+    <p class="hero-sub">Vistagen develops pherines, intranasal product candidates designed to act quickly without needing to be absorbed into the blood or taken up into the brain. Its lead candidate, fasedienol, is in Phase 3 development for social anxiety disorder.<sup class="fn"><a href="#fn-1" id="fr-1">1</a></sup></p>
+    <p class="hero-cta"><a class="btn btn-primary-light" href="https://www.vistagen.com/news/presentations?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=vistagen-ir-2026-12&amp;utm_content=hero" target="_blank" rel="noopener">View Investor Presentation <span class="arw" aria-hidden="true">&#8599;</span></a> <a class="btn btn-ghost-light" href="#investors">Explore Quarterly Results <span class="arw" aria-hidden="true">&#8595;</span></a></p>
+  </div>
+  <ul class="proofs wrap">
+    <li><b>5</b><span>clinical-stage intranasal product candidates<sup class="fn"><a href="#fn-1">1</a></sup></span></li>
+    <li><b>1,500+</b><span>people exposed to fasedienol across its clinical program<sup class="fn"><a href="#fn-2" id="fr-2">2</a></sup></span></li>
+    <li><b>Fast Track</b><span>FDA designation for fasedienol in the acute treatment of social anxiety disorder<sup class="fn"><a href="#fn-3" id="fr-3">3</a></sup></span></li>
+  </ul>
+</section>
+
+<section id="approach" class="sec-white">
+  <div class="wrap">
+    <div class="intro-2">
+      <div class="reveal">
+        <p class="eyebrow">The pherine approach</p>
+        <h2>A new class of medicine that starts in the nose</h2>
+      </div>
+      <div class="reveal" style="--d:.08s">
+        <p class="lead">Pherines are sprayed into the nose at low, microgram-level doses. They are designed to activate nasal chemosensory neurons that signal onward to brain circuits involved in emotion, stress, autonomic function and metabolism.<sup class="fn"><a href="#fn-1">1</a></sup></p>
+      </div>
+    </div>
+    <figure class="path reveal">
+      <div class="path-art" id="path-motif"><svg class="nx" viewBox="0 40 1140 272" aria-hidden="true" focusable="false"><path class="nx-axon" d="M142 178C236 78 318 278 427 178S622 78 712 178S892 276 997 178"/><path class="nx-motif-glow" d="M142 178C236 78 318 278 427 178S622 78 712 178S892 276 997 178" pathLength="1000"/><path class="nx-motif-pulse" d="M142 178C236 78 318 278 427 178S622 78 712 178S892 276 997 178" pathLength="1000"/><g class="nx-motif-spray"><circle cx="30" cy="184" r="4.4"/><circle cx="30" cy="179" r="3.5"/><circle cx="42" cy="179" r="3.6"/><circle cx="15" cy="136" r="2.8"/><circle cx="46" cy="210" r="3.8"/><circle cx="48" cy="228" r="4.5"/><circle cx="21" cy="190" r="2.4"/><circle cx="49" cy="181" r="2.2"/><circle cx="42" cy="151" r="2.1"/><circle cx="30" cy="172" r="4.2"/><circle cx="27" cy="193" r="3.3"/><circle cx="21" cy="174" r="2.7"/><circle cx="6" cy="230" r="4.2"/><circle cx="19" cy="159" r="2.6"/><circle cx="37" cy="133" r="4.0"/><circle cx="32" cy="214" r="3.0"/><circle cx="8" cy="214" r="2.0"/><circle cx="41" cy="221" r="3.2"/><circle cx="7" cy="167" r="2.2"/><circle cx="22" cy="207" r="2.7"/><circle cx="46" cy="161" r="4.5"/><circle cx="17" cy="138" r="2.6"/></g><g class="nx-cell"><path d="M142 178Q174 165 198 167"/><path class="nx-fine" d="M174 165L190 139"/><path class="nx-fine" d="M174 165L199 182"/><circle class="nx-tip" cx="198" cy="167" r="2.4"/><path d="M142 178Q169 216 175 243"/><path class="nx-fine" d="M169 216L198 225"/><path class="nx-fine" d="M169 216L159 245"/><circle class="nx-tip" cx="175" cy="243" r="2.4"/><path d="M142 178Q111 196 97 222"/><path class="nx-fine" d="M111 196L111 227"/><circle class="nx-tip" cx="97" cy="222" r="2.4"/><path d="M142 178Q115 158 84 148"/><path class="nx-fine" d="M115 158L86 168"/><circle class="nx-tip" cx="84" cy="148" r="2.4"/><path d="M142 178Q154 144 153 117"/><path class="nx-fine" d="M154 144L136 119"/><path class="nx-fine" d="M154 144L180 126"/><circle class="nx-tip" cx="153" cy="117" r="2.4"/></g><circle class="nx-motif-halo" style="animation-delay:0.0s" cx="142" cy="178" r="41"/><circle class="nx-soma" cx="142" cy="178" r="28"/><text class="nx-n" x="142" y="187" text-anchor="middle">1</text><g class="nx-cell"><path d="M427 178Q470 172 510 161"/><path class="nx-fine" d="M470 172L490 140"/><path class="nx-fine" d="M470 172L501 193"/><circle class="nx-tip" cx="510" cy="161" r="2.4"/><path d="M427 178Q449 221 470 248"/><path class="nx-fine" d="M449 221L485 229"/><path class="nx-fine" d="M449 221L440 257"/><circle class="nx-tip" cx="470" cy="248" r="2.4"/><path d="M427 178Q426 228 408 268"/><circle class="nx-tip" cx="408" cy="268" r="2.4"/><path d="M427 178Q386 218 370 255"/><path class="nx-fine" d="M386 218L392 255"/><path class="nx-fine" d="M386 218L349 223"/><circle class="nx-tip" cx="370" cy="255" r="2.4"/><path d="M427 178Q379 183 334 200"/><path class="nx-fine" d="M379 183L360 215"/><circle class="nx-tip" cx="334" cy="200" r="2.4"/><path d="M427 178Q392 143 376 121"/><path class="nx-fine" d="M392 143L355 142"/><path class="nx-fine" d="M392 143L395 106"/><circle class="nx-tip" cx="376" cy="121" r="2.4"/><path d="M427 178Q433 127 430 85"/><path class="nx-fine" d="M433 127L460 102"/><circle class="nx-tip" cx="430" cy="85" r="2.4"/><path d="M427 178Q447 137 466 113"/><path class="nx-fine" d="M447 137L438 101"/><path class="nx-fine" d="M447 137L484 129"/><circle class="nx-tip" cx="466" cy="113" r="2.4"/></g><circle class="nx-motif-halo" style="animation-delay:0.9s" cx="427" cy="178" r="47"/><circle class="nx-soma" cx="427" cy="178" r="34"/><text class="nx-n" x="427" y="187" text-anchor="middle">2</text><g class="nx-cell"><path d="M712 178Q751 190 784 181"/><path class="nx-fine" d="M751 190L776 218"/><circle class="nx-tip" cx="784" cy="181" r="2.4"/><path d="M712 178Q746 207 758 249"/><path class="nx-fine" d="M746 207L783 214"/><circle class="nx-tip" cx="758" cy="249" r="2.4"/><path d="M712 178Q713 226 681 269"/><path class="nx-fine" d="M713 226L730 259"/><circle class="nx-tip" cx="681" cy="269" r="2.4"/><path d="M712 178Q676 204 629 228"/><circle class="nx-tip" cx="629" cy="228" r="2.4"/><path d="M712 178Q677 141 638 131"/><path class="nx-fine" d="M677 141L641 150"/><path class="nx-fine" d="M677 141L670 105"/><circle class="nx-tip" cx="638" cy="131" r="2.4"/><path d="M712 178Q708 128 710 85"/><path class="nx-fine" d="M708 128L734 101"/><circle class="nx-tip" cx="710" cy="85" r="2.4"/><path d="M712 178Q743 148 765 119"/><path class="nx-fine" d="M743 148L741 111"/><path class="nx-fine" d="M743 148L780 147"/><circle class="nx-tip" cx="765" cy="119" r="2.4"/></g><circle class="nx-motif-halo" style="animation-delay:1.8s" cx="712" cy="178" r="47"/><circle class="nx-soma" cx="712" cy="178" r="34"/><text class="nx-n" x="712" y="187" text-anchor="middle">3</text><g class="nx-cell"><path d="M997 178Q1058 189 1114 208"/><path class="nx-fine" d="M1058 189L1082 231"/><circle class="nx-tip" cx="1114" cy="208" r="2.4"/><path d="M997 178Q1061 221 1099 240"/><path class="nx-fine" d="M1061 221L1107 209"/><path class="nx-fine" d="M1061 221L1072 268"/><circle class="nx-tip" cx="1099" cy="240" r="2.4"/><path d="M997 178Q1013 226 1038 265"/><path class="nx-fine" d="M1013 226L1058 242"/><circle class="nx-tip" cx="1038" cy="265" r="2.4"/><path d="M997 178Q1003 226 995 266"/><path class="nx-fine" d="M1003 226L1037 261"/><path class="nx-fine" d="M1003 226L967 259"/><circle class="nx-tip" cx="995" cy="266" r="2.4"/><path d="M997 178Q949 201 908 247"/><path class="nx-fine" d="M949 201L944 249"/><path class="nx-fine" d="M949 201L901 194"/><circle class="nx-tip" cx="908" cy="247" r="2.4"/><path d="M997 178Q941 186 903 222"/><path class="nx-fine" d="M941 186L896 169"/><circle class="nx-tip" cx="903" cy="222" r="2.4"/><path d="M997 178Q942 160 902 146"/><circle class="nx-tip" cx="902" cy="146" r="2.4"/><path d="M997 178Q950 133 926 77"/><path class="nx-fine" d="M950 133L902 125"/><path class="nx-fine" d="M950 133L959 85"/><circle class="nx-tip" cx="926" cy="77" r="2.4"/><path d="M997 178Q986 123 968 79"/><path class="nx-fine" d="M986 123L943 101"/><circle class="nx-tip" cx="968" cy="79" r="2.4"/><path d="M997 178Q1018 124 1062 96"/><path class="nx-fine" d="M1018 124L1066 119"/><circle class="nx-tip" cx="1062" cy="96" r="2.4"/><path d="M997 178Q1047 162 1095 129"/><path class="nx-fine" d="M1047 162L1061 116"/><path class="nx-fine" d="M1047 162L1092 178"/><circle class="nx-tip" cx="1095" cy="129" r="2.4"/></g><circle class="nx-motif-halo" style="animation-delay:2.7s" cx="997" cy="178" r="57"/><circle class="nx-soma" cx="997" cy="178" r="44"/><text class="nx-n" x="997" y="187" text-anchor="middle">4</text></svg></div>
+      <ol class="path-steps">
+        <li><h3>Intranasal delivery</h3><p>A low, microgram-level dose is administered in the nose.</p></li>
+        <li><h3>Sensory activation</h3><p>Designed to activate specialized nasal chemosensory neurons.</p></li>
+        <li><h3>Neural signaling</h3><p>Those neurons trigger signaling through olfactory bulb neurons.</p></li>
+        <li><h3>Circuit modulation</h3><p>Designed to modulate amygdala circuits implicated in the anxiety response.</p></li>
+      </ol>
+      <figcaption>Proposed mechanism of action for fasedienol.<sup class="fn"><a href="#fn-1">1</a></sup></figcaption>
+    </figure>
+    <ul class="traits reveal">
+      <li><h3>Stays local</h3><p>Designed for localized action, without detectable systemic absorption or brain exposure.<sup class="fn"><a href="#fn-1">1</a></sup></p></li>
+      <li><h3>Favorable safety reported</h3><p>Favorable safety and tolerability have been reported in all clinical trials of pherines to date.<sup class="fn"><a href="#fn-1">1</a></sup></p></li>
+      <li><h3>Predictive AI</h3><p>A collaboration with GATC Health brings predictive insights into protocol development for the fasedienol program.<sup class="fn"><a href="#fn-1">1</a></sup></p></li>
+    </ul>
+  </div>
+</section>
+
+<section id="fasedienol" class="sec-tint split">
+  <div class="half field">
+    <div class="half-in reveal">
+      <p class="eyebrow">Social anxiety disorder</p>
+      <p class="big"><span><i class="tl">~</i>30M</span> adults in the U.S. live with social anxiety disorder</p>
+      <p>It is an intense fear of being judged or embarrassed. Fewer than half are diagnosed, and fewer than 23% are treated with available prescription therapies.<sup class="fn"><a href="#fn-1">1</a></sup></p>
+      <p>FDA-approved options are daily antidepressants with a slow onset. Benzodiazepines and beta-blockers are used, but are not approved for this disorder.<sup class="fn"><a href="#fn-1">1</a></sup></p>
+      <p class="pull">Fasedienol is a nasal spray designed to be taken as needed, in the moment an anxiety-provoking situation arises.<sup class="fn"><a href="#fn-1">1</a></sup></p>
+    </div>
+  </div>
+  <div class="half">
+    <div class="half-in reveal" style="--d:.08s">
+      <h2>The PALISADE record so far</h2>
+      <p>The trials measured distress during an in-clinic public speaking challenge on a 0 to 100 scale, the Subjective Units of Distress Scale (SUDS).</p>
+      <ul class="record">
+        <li class="met"><p class="rec-h"><b>PALISADE-2</b><span>Phase 3, 140 subjects</span><em>Met primary endpoint</em></p><p>SUDS improvement of 13.8 points on fasedienol against 8.0 on placebo (p=0.015). The study ended early after an independent analysis and was not restarted, for business reasons.<sup class="fn"><a href="#fn-1">1</a></sup></p></li>
+        <li><p class="rec-h"><b>PALISADE-4</b><span>Phase 3, 238 subjects</span><em>Primary endpoint not met</em></p><p>No significant difference overall (p=0.427). A post-hoc analysis of 123 subjects with very severe symptoms, which left out one disqualified site and some other subjects, showed a nominally significant result (p=0.036).<sup class="fn"><a href="#fn-4" id="fr-4">4</a></sup></p></li>
+        <li><p class="rec-h"><b>PALISADE-1 and 3</b><span>Phase 3</span><em>Primary endpoints not met</em></p><p>Neither study showed a statistically significant improvement on its primary endpoint.<sup class="fn"><a href="#fn-5" id="fr-5">5</a></sup></p></li>
+        <li><p class="rec-h"><b>Repeat Dose Study</b><span>Phase 2, 61 subjects</span><em>Exploratory</em></p><p>Endpoints did not reach statistical significance. A prespecified analysis of very severe subjects was nominally significant for the pooled fasedienol arms (p=0.04).<sup class="fn"><a href="#fn-6" id="fr-6">6</a></sup></p></li>
+      </ul>
+      <p class="rec-safe">Across completed studies, adverse events have been mostly mild to moderate, with no severe or serious events attributed to fasedienol.<sup class="fn"><a href="#fn-1">1</a></sup> By May 31, 2026, an estimated 300-plus people had at least six months of exposure and 100-plus at least twelve.<sup class="fn"><a href="#fn-2">2</a></sup></p>
+    </div>
+  </div>
+</section>
+
+<section id="everyday" class="sec-dark">
+  <div class="wrap every">
+    <div class="every-copy reveal">
+      <p class="eyebrow">Use in everyday life</p>
+      <h2>Open-label scores improved month after month</h2>
+      <p>In open-label extensions, participants took fasedienol as needed, up to six times a day, in real social and performance situations. Researchers tracked the Liebowitz Social Anxiety Scale (LSAS), a 0 to 144 measure of fear and avoidance.</p>
+      <p>Both groups started with very severe scores. By month four, 56% of those assessed in the PALISADE-3 extension and 65% in the PALISADE-4 extension had improved by 20 points or more.<sup class="fn"><a href="#fn-7" id="fr-7">7</a></sup><sup class="fn"><a href="#fn-8" id="fr-8">8</a></sup></p>
+      <p>In the PALISADE-4 extension, 1.6% of participants (5 of 322) discontinued because of adverse events, none attributed to fasedienol.<sup class="fn"><a href="#fn-8">8</a></sup></p>
+    </div>
+    <figure class="lsas reveal" data-viz style="--d:.1s">
+      <figcaption><b>Mean LSAS improvement from baseline, in points</b><span class="key"><span><i class="k3"></i>PALISADE-3 extension</span><span><i class="k4"></i>PALISADE-4 extension</span></span></figcaption>
+      <ol class="bars">
+        <li><div class="pair"><span class="bar b3" style="--v:16.3"><em>16.3</em></span><span class="bar b4" style="--v:20.2"><em>20.2</em></span></div><p>Month 1</p></li>
+        <li><div class="pair"><span class="bar b3" style="--v:22.4"><em>22.4</em></span><span class="bar b4" style="--v:24.6"><em>24.6</em></span></div><p>Month 2</p></li>
+        <li><div class="pair"><span class="bar b3" style="--v:24.1"><em>24.1</em></span><span class="bar b4" style="--v:29.1"><em>29.1</em></span></div><p>Month 3</p></li>
+        <li><div class="pair"><span class="bar b3" style="--v:25.4"><em>25.4</em></span><span class="bar b4" style="--v:31.4"><em>31.4</em></span></div><p>Month 4</p></li>
+      </ol>
+      <p class="lsas-note">Preliminary exploratory data. These extensions had no placebo group, participants chose to continue, and the number assessed fell from 341 to 228 (PALISADE-3) and from 320 to 197 (PALISADE-4) by month four.</p>
+    </figure>
+  </div>
+</section>
+
+<section id="phase3" class="sec-white split">
+  <figure class="half photo">
+    <img src="img/neuron-synapse.jpg" alt="Rendered synapses lit in blue and teal, from Vistagen's website" width="900" height="600" loading="lazy">
+  </figure>
+  <div class="half">
+    <div class="half-in reveal">
+      <p class="eyebrow">Regulatory path</p>
+      <h2>FDA feedback shapes the next Phase 3</h2>
+      <p>In November 2026 Vistagen reported constructive feedback from a Type C meeting on using the LSAS as the primary endpoint in a future Phase 3 study, with interim assessments of whether acute effects lead to longer-term improvement. The FDA also recognized fasedienol's reported safety profile and potential to benefit a broad population. Vistagen now plans to pursue fasedienol for the overall treatment of the disorder, not only its acute treatment.<sup class="fn"><a href="#fn-9" id="fr-9">9</a></sup></p>
+      <h3 class="design-h">Potential study design</h3>
+      <dl class="design">
+        <div><dt>Who</dt><dd>320 adults aged 18 to 70, 220 of them with very severe symptoms</dd></div>
+        <div><dt>How</dt><dd>Randomized, double-blind, placebo-controlled, at U.S. sites</dd></div>
+        <div><dt>Dose</dt><dd>3.2 &micro;g as needed, up to six times a day, for eight weeks</dd></div>
+        <div><dt>Measure</dt><dd>Change in LSAS total score at week eight, analyzed first in the very severe group</dd></div>
+      </dl>
+      <p class="caveat">The design is not final. Starting the study depends on FDA review of the protocol and on securing sufficient financing.<sup class="fn"><a href="#fn-10" id="fr-10">10</a></sup></p>
+      <blockquote><p>&ldquo;The feedback provides important direction as we refine our registration-directed study design and development plan.&rdquo;</p><cite>Shawn Singh, President and CEO<sup class="fn"><a href="#fn-9">9</a></sup></cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="pipeline" class="sec-tint">
+  <div class="wrap">
+    <div class="intro-2">
+      <div class="reveal"><p class="eyebrow">Pipeline</p><h2>Five clinical-stage candidates, one new class</h2></div>
+      <div class="reveal" style="--d:.08s"><p class="lead">Four have positive Phase 2 proof-of-concept data, across psychiatry, women's health, cognition and cancer supportive care.<sup class="fn"><a href="#fn-1">1</a></sup></p></div>
+    </div>
+    <div class="pipe reveal" data-viz>
+      <div class="pipe-head" aria-hidden="true"><span>Candidate</span><span class="ph"><i>Preclinical</i><i>Phase 1</i><i>Phase 2</i><i>Phase 3</i></span></div>
+      <ul>
+        <li><div class="cand"><h3>Fasedienol</h3><p>Social anxiety disorder</p></div><div class="track"><span class="fill f3"></span><b>Phase 3</b></div><p class="res">PALISADE program, with a potential LSAS-based Phase 3 study next.<sup class="fn"><a href="#fn-10">10</a></sup></p></li>
+        <li><div class="cand"><h3>Itruvone</h3><p>Major depressive disorder</p></div><div class="track"><span class="fill f2"></span><b>Phase 2</b></div><p class="res">Exploratory Phase 2a in Mexico: the 6.4 &micro;g dose reduced depressive symptoms against placebo (p=0.022).<sup class="fn"><a href="#fn-1">1</a></sup></p></li>
+        <li><div class="cand"><h3>Refisolone</h3><p>Hot flashes due to menopause</p></div><div class="track"><span class="fill f2"></span><b>Phase 2</b></div><p class="res">Non-hormonal. In a 36-subject Phase 2a in Mexico, daily hot flashes fell 80% on refisolone against 36% on placebo. An FDA &ldquo;Study May Proceed&rdquo; letter followed in April 2026 for further U.S. Phase 2 work.<sup class="fn"><a href="#fn-11" id="fr-11">11</a></sup></p></li>
+      </ul>
+    </div>
+    <div class="more reveal">
+      <h3 class="more-h">Further candidates with Phase 2a data</h3>
+      <ul>
+        <li><b>Refisolone</b><span>Premenstrual dysphoric disorder</span><p>Improvement against placebo in a 52-subject study (p=0.015).<sup class="fn"><a href="#fn-1">1</a></sup></p></li>
+        <li><b>PH15</b><span>Impairment from mental fatigue</span><p>Faster reaction time than placebo and oral caffeine in a 10-subject pilot.<sup class="fn"><a href="#fn-1">1</a></sup></p></li>
+        <li><b>PH284</b><span>Cancer cachexia</span><p>A strong cumulative increase in subjective hunger in a 40-subject study, with no treatment-related adverse events.<sup class="fn"><a href="#fn-1">1</a></sup></p></li>
+      </ul>
+      <p class="pipe-note">The company&rsquo;s most advanced candidates are fasedienol, refisolone and itruvone.<sup class="fn"><a href="#fn-14" id="fr-14">14</a></sup> PH15 and PH284 need U.S. IND-enabling work before further U.S. Phase 2 development.<sup class="fn"><a href="#fn-1">1</a></sup> AffaMed holds an exclusive license to develop and commercialize fasedienol for social anxiety disorder in Greater China, South Korea and Southeast Asia.<sup class="fn"><a href="#fn-3">3</a></sup></p>
+    </div>
+  </div>
+</section>
+
+<section id="team" class="sec-dark">
+  <div class="wrap team">
+    <div class="team-copy reveal">
+      <div><p class="eyebrow">Leadership</p>
+      <h2>The people advancing the program</h2></div>
+      <div>
+      <p>Elissa Cote leads corporate development and strategy, and Reid Adler is chief legal officer.<sup class="fn"><a href="#fn-12" id="fr-12">12</a></sup> Scientific and clinical advisors include Maurizio Fava, M.D., and Michael Liebowitz, M.D., the originator of the LSAS.<sup class="fn"><a href="#fn-1">1</a></sup></p>
+      <p>Vistagen is certified as a Great Place to Work and holds Mental Health America's Platinum Bell Seal for Workplace Mental Health.<sup class="fn"><a href="#fn-12">12</a></sup></p></div>
+    </div>
+    <ul class="people">
+      <li class="reveal"><img src="img/singh.jpg" alt="Shawn K. Singh" width="480" height="504" loading="lazy"><h3>Shawn K. Singh, J.D.</h3><p>President, CEO and Director</p></li>
+      <li class="reveal" style="--d:.06s"><img src="img/angelov.jpg" alt="Angel S. Angelov" width="480" height="504" loading="lazy"><h3>Angel S. Angelov, M.D.</h3><p>Chief Medical Officer</p></li>
+      <li class="reveal" style="--d:.12s"><img src="img/tressler.jpg" alt="Nick B. Tressler" width="480" height="504" loading="lazy"><h3>Nick B. Tressler, MBA</h3><p>Chief Financial Officer</p></li>
+      <li class="reveal" style="--d:.18s"><img src="img/prince.jpg" alt="Joshua Prince" width="480" height="504" loading="lazy"><h3>Joshua Prince, MBA</h3><p>Chief Operating Officer</p></li>
+    </ul>
+  </div>
+</section>
+
+<section id="investors" class="sec-white">
+  <div class="wrap">
+    <div class="inv-top">
+    <div class="inv-main">
+    <div class="reveal"><p class="eyebrow">Investor information</p><h2>Results, news and filings</h2><p class="lead">Vistagen trades on the Nasdaq Capital Market as VTGN. Its fiscal year ends March 31, so the quarter ended September 30, 2026 is the second quarter of fiscal 2027.</p></div>
+    <div class="table-scroll reveal">
+      <table class="fin">
+        <caption>Three months ended September 30</caption>
+        <thead><tr><th scope="col">As reported</th><th scope="col" class="num">2026</th><th scope="col" class="num">2025</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Research and development</th><td class="num">$6.6M</td><td class="num">$15.9M</td></tr>
+          <tr><th scope="row">General and administrative</th><td class="num">$4.5M</td><td class="num">$4.4M</td></tr>
+          <tr><th scope="row">Net loss</th><td class="num">$10.7M</td><td class="num">$19.4M</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note reveal">Cash, cash equivalents and marketable securities were $20.0M at September 30, 2026. On November 13, 2026 the company said it expects this to fund operations into 2027, but not for more than a year from that date.<sup class="fn"><a href="#fn-13" id="fr-13">13</a></sup></p>
+    </div>
+    <aside class="act reveal" style="--d:.08s">
+        <h3>Go deeper</h3>
+        <p class="act-btns"><a class="btn btn-primary-light" href="https://www.vistagen.com/news/presentations?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=vistagen-ir-2026-12&amp;utm_content=investors" target="_blank" rel="noopener">View Investor Presentation</a> <a class="btn btn-ghost-light" href="https://www.sec.gov/Archives/edgar/data/1411685/000162828026073824/vtgn-20261112xex991.htm" target="_blank" rel="noopener">Explore Quarterly Results</a></p>
+        <ul class="act-list">
+          <li><a class="tl-link" href="https://www.vistagen.com/investors/sec-filings/all-sec-filings?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=vistagen-ir-2026-12&amp;utm_content=investors" target="_blank" rel="noopener">SEC filings on the company site</a></li>
+          <li><a class="tl-link" href="https://www.vistagen.com/investors/investors-tools/email-alerts?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=vistagen-ir-2026-12&amp;utm_content=alerts" target="_blank" rel="noopener">Sign up for investor email alerts</a></li>
+          <li><a class="tl-link" href="mailto:IR@vistagen.com">IR@vistagen.com</a></li>
+        </ul>
+        <p class="addr">343 Allerton Avenue, South San Francisco, CA 94080<br>Transfer agent: Computershare</p>
+      </aside>
+    </div>
+    <div class="news reveal">
+        <h3>Recent announcements</h3>
+        <ul>
+          <li><time datetime="2026-12-07">Dec 7, 2026</time><a class="tl-link" href="https://www.sec.gov/Archives/edgar/data/1411685/000162828026077552/vtgnex99120261207.htm" target="_blank" rel="noopener">Vistagen Announces Exploration of Strategic Alternatives to Maximize Stockholder Value</a></li>
+          <li><time datetime="2026-11-13">Nov 13, 2026</time><a class="tl-link" href="https://www.sec.gov/Archives/edgar/data/1411685/000162828026073824/vtgn-20261112xex991.htm" target="_blank" rel="noopener">Vistagen Reports Fiscal Year 2027 Second Quarter Financial Results and Provides Corporate Update</a></li>
+          <li><time datetime="2026-11-09">Nov 9, 2026</time><a class="tl-link" href="https://www.sec.gov/Archives/edgar/data/1411685/000162828026071910/vtgnex99111092026.htm" target="_blank" rel="noopener">Vistagen Provides Regulatory Update Following Productive Type C Meeting with U.S. FDA on Phase 3 Development of Fasedienol for Social Anxiety Disorder</a></li>
+          <li><time datetime="2026-09-24">Sep 24, 2026</time><a class="tl-link" href="https://www.sec.gov/Archives/edgar/data/1411685/000162828026063316/ex99120260924.htm" target="_blank" rel="noopener">Vistagen Reports Positive Findings Supporting Fasedienol&rsquo;s Potential in Very Severe Social Anxiety Disorder</a></li>
+          <li><time datetime="2026-09-21">Sep 21, 2026</time><a class="tl-link" href="https://www.sec.gov/Archives/edgar/data/1411685/000162828026063046/ex99120260922.htm" target="_blank" rel="noopener">Vistagen Announces Preliminary Positive Data from Open-Label Extension Portion of PALISADE-4 Phase 3 Study of Fasedienol for the Acute Treatment of Social Anxiety Disorder</a></li>
+        </ul>
+      </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+<div class="foot-top">
+  <img class="foot-logo" src="img/logo.svg" alt="Vistagen" width="254" height="68">
+  <p class="footer-links"><a href="https://www.vistagen.com/investors/overview?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=vistagen-ir-2026-12&amp;utm_content=footer" target="_blank" rel="noopener">Official investor relations</a><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001411685&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener">SEC filings on EDGAR</a><a href="https://www.vistagen.com/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=vistagen-ir-2026-12&amp;utm_content=footer" target="_blank" rel="noopener">vistagen.com</a></p>
+</div>
+<div class="sources-wrap">
+<p class="sources-h">Sources</p>
+<ol class="sources">
+  <li id="fn-1"><a href="https://www.sec.gov/Archives/edgar/data/1411685/000162828026075967/vistagendecember2026corp.htm" target="_blank" rel="noopener">Vistagen Corporate Presentation, December 2026</a>, furnished on Form 8-K, Nov 25, 2026</li>
+  <li id="fn-2"><a href="https://www.sec.gov/Archives/edgar/data/1411685/000162828026041962/vtgnex99106092026.htm" target="_blank" rel="noopener">&ldquo;Vistagen Achieves Minimum ICH Safety Exposure Recommendations Across Clinical Program for Fasedienol for the Acute Treatment of Social Anxiety Disorder&rdquo;</a>, Jun 9, 2026</li>
+  <li id="fn-3"><a href="https://www.sec.gov/Archives/edgar/data/1411685/000162828026043271/0001628280-26-043271-index.htm" target="_blank" rel="noopener">Form 10-K for the fiscal year ended March 31, 2026</a>, filed Jun 15, 2026</li>
+  <li id="fn-4"><a href="https://www.sec.gov/Archives/edgar/data/1411685/000162828026046143/vtgnex99120260630.htm" target="_blank" rel="noopener">&ldquo;Vistagen Announces Topline and Post-Hoc Data from PALISADE-4 Phase 3 Public Speaking Challenge Trial of Fasedienol for the Acute Treatment of Social Anxiety Disorder&rdquo;</a>, Jun 30, 2026</li>
+  <li id="fn-5"><a href="https://www.sec.gov/Archives/edgar/data/1411685/000162828026073833/0001628280-26-073833-index.htm" target="_blank" rel="noopener">Form 10-Q for the quarter ended September 30, 2026</a>, filed Nov 13, 2026</li>
+  <li id="fn-6"><a href="https://www.sec.gov/Archives/edgar/data/1411685/000162828026054341/vtgn20260806ex991.htm" target="_blank" rel="noopener">&ldquo;Vistagen Announces Topline Results for Repeat Dose Study of Fasedienol for Acute Treatment of Social Anxiety Disorder&rdquo;</a>, Aug 6, 2026</li>
+  <li id="fn-7"><a href="https://www.sec.gov/Archives/edgar/data/1411685/000162828026033883/vtgn8-k20260512ex991.htm" target="_blank" rel="noopener">&ldquo;Vistagen Announces Preliminary Positive Data in Ongoing Open-Label Extension Portion of PALISADE-3 Phase 3 Study of Fasedienol for the Acute Treatment of Social Anxiety Disorder&rdquo;</a>, May 12, 2026</li>
+  <li id="fn-8"><a href="https://www.sec.gov/Archives/edgar/data/1411685/000162828026063046/ex99120260922.htm" target="_blank" rel="noopener">&ldquo;Vistagen Announces Preliminary Positive Data from Open-Label Extension Portion of PALISADE-4 Phase 3 Study of Fasedienol for the Acute Treatment of Social Anxiety Disorder&rdquo;</a>, Sep 21, 2026</li>
+  <li id="fn-9"><a href="https://www.sec.gov/Archives/edgar/data/1411685/000162828026071910/vtgnex99111092026.htm" target="_blank" rel="noopener">&ldquo;Vistagen Provides Regulatory Update Following Productive Type C Meeting with U.S. FDA on Phase 3 Development of Fasedienol for Social Anxiety Disorder&rdquo;</a>, Nov 9, 2026</li>
+  <li id="fn-10"><a href="https://www.sec.gov/Archives/edgar/data/1411685/000162828026077552/a125_non-condecember2026.htm" target="_blank" rel="noopener">Fasedienol Phase 3 study presentation, December 2026</a>, furnished on Form 8-K, Dec 7, 2026</li>
+  <li id="fn-11"><a href="https://www.sec.gov/Archives/edgar/data/1411685/000162828026027930/vtgnpr20260422ex991.htm" target="_blank" rel="noopener">&ldquo;Vistagen Receives FDA &lsquo;Study May Proceed&rsquo; Letter Under its Refisolone IND Application, Enabling Further Phase 2 Clinical Development for the Treatment of Vasomotor Symptoms (Hot Flashes) due to Menopause&rdquo;</a>, Apr 22, 2026</li>
+  <li id="fn-12"><a href="https://www.vistagen.com/about/about-vistagen" target="_blank" rel="noopener">Vistagen website, About Vistagen</a>, accessed Dec 26, 2026</li>
+  <li id="fn-13"><a href="https://www.sec.gov/Archives/edgar/data/1411685/000162828026073824/vtgn-20261112xex991.htm" target="_blank" rel="noopener">&ldquo;Vistagen Reports Fiscal Year 2027 Second Quarter Financial Results and Provides Corporate Update&rdquo;</a>, Nov 13, 2026</li>
+        <li id="fn-14"><a href="https://www.sec.gov/Archives/edgar/data/1411685/000162828026081038/vtgnex99112232026.htm" target="_blank" rel="noopener">&ldquo;Vistagen Announces Reverse Stock Split&rdquo;</a>, Dec 23, 2026</li>
+</ol>
+</div>
+    <p class="fls"><b>About this page:</b> This is an independent design concept and is not the official Vistagen investor relations website. It is not affiliated with, endorsed by, or maintained by Vistagen Therapeutics, Inc. Figures were assembled from public materials at a point in time and may be outdated; verify every figure against the company's official SEC filings. For official information, visit <a href="https://www.vistagen.com/investors/overview">vistagen.com/investors</a>.</p>
+    <p class="fls"><b>Forward-Looking Statements:</b> This website contains forward-looking statements within the meaning of the Private Securities Litigation Reform Act of 1995, including statements regarding the company's ability to raise additional capital and to continue as a going concern, about which its Form 10-Q for the quarter ended September 30, 2026 reports substantial doubt; the outcome of the exploration of strategic alternatives announced December 7, 2026, which may not result in any transaction; the December 2026 workforce reduction; continued listing on The Nasdaq Capital Market; FDA review of any future study protocol; the initiation, funding, timing and results of clinical trials, including that PALISADE-1, PALISADE-3 and PALISADE-4 did not meet their primary endpoints and that post-hoc, subgroup and open-label findings may not be replicated; reliance on collaborators; and the protection of its intellectual property. These statements involve known and unknown risks, uncertainties, and other factors that may cause actual results to differ materially from those expressed or implied. We undertake no obligation to update any forward-looking statements except as required by law. See the company's SEC filings, including its most recent 10-K and 10-Q, for a full discussion of risk factors.</p>
+    <p class="market-note">Market data, where shown, is delayed at least 15 minutes and provided for this concept only. Real-time quotes and official figures are available through the company's investor relations site and SEC filings. This page shows no share quote. On December 23, 2026 Vistagen announced a 1-for-30 reverse stock split, with split-adjusted trading beginning December 28, 2026, after which it expects about 1,539,535 shares of common stock outstanding. Figures are from Vistagen's Form 10-K for the year ended March 31, 2026, its Form 10-Q for the quarter ended September 30, 2026, its investor presentations of November and December 2026 and its press releases through December 23, 2026. All product candidates are investigational and none is approved.</p>
+  </div>
+</footer>
+
+<script>
+/* mediaconsole motion: inlined by scaffold.mjs at the end of body, identical on every page; never edit it.
+   Sets html.js, runs the ONE reveal observer (fires the mc:reveal hook), scroll-spy, hamburger aria, and the
+   #hero-motif .paused toggle (off-screen, hidden tab, [data-motif-toggle]). Null-guarded: a failure reveals everything. */
+(function(){
+  var d=document,root=d.documentElement;
+  root.classList.add('js');
+  var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var hasIO='IntersectionObserver' in window;
+  function fire(el,name,detail){
+    var ev;
+    try{ev=new CustomEvent(name,{bubbles:true,detail:detail})}
+    catch(x){ev=d.createEvent('CustomEvent');ev.initCustomEvent(name,true,false,detail)}
+    el.dispatchEvent(ev);
+  }
+  /* mc:reveal fires ONCE per .reveal element, bubbling, as .in lands; detail.reduced is true under reduced motion.
+     Components hook here (counters.js) instead of adding a second observer. */
+  function show(el){
+    if(el.classList.contains('in'))return;
+    el.classList.add('in');
+    fire(el,'mc:reveal',{reduced:reduce});
+  }
+  try{
+    var els=[].slice.call(d.querySelectorAll('.reveal'));
+    if(reduce||!hasIO){els.forEach(show)}
+    else{
+      var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);show(e.target)}})},{threshold:.12});
+      els.forEach(function(el){io.observe(el)});
+    }
+  }catch(err){root.classList.remove('js');[].forEach.call(d.querySelectorAll('.reveal'),function(el){el.classList.add('in')})}
+  try{
+    var burger=d.querySelector('.nav-burger'),links=d.getElementById('nav-links'),nav=d.querySelector('.site-nav');
+    if(burger&&links){
+      var setOpen=function(o){links.classList.toggle('open',o);burger.setAttribute('aria-expanded',o?'true':'false')};
+      burger.addEventListener('click',function(){setOpen(!links.classList.contains('open'))});
+      links.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))setOpen(false)});
+      d.addEventListener('keydown',function(e){if((e.key==='Escape'||e.key==='Esc')&&links.classList.contains('open')){setOpen(false);burger.focus()}});
+    }
+    if(nav){var onScroll=function(){nav.classList.toggle('scrolled',window.scrollY>8)};window.addEventListener('scroll',onScroll,{passive:true});onScroll()}
+  }catch(err){}
+  try{
+    var na=[].slice.call(d.querySelectorAll('.nav-links a[href^="#"]:not(.btn)'));
+    if(na.length&&hasIO){
+      var so=new IntersectionObserver(function(en){en.forEach(function(e){
+        if(!e.isIntersecting)return;var id='#'+e.target.id;
+        na.forEach(function(a){var on=a.getAttribute('href')===id;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+      })},{rootMargin:'-40% 0px -55% 0px'});
+      na.forEach(function(a){var t=d.getElementById(a.getAttribute('href').slice(1));if(t)so.observe(t)});
+    }
+  }catch(err){}
+  /* hero motif pause: toggles .paused on #hero-motif (off-screen, hidden tab, or the user's [data-motif-toggle]).
+     The class is the whole contract: substrate CSS pauses every CSS animation inside it; JS motifs watch it (wave.js). */
+  try{
+    var motif=d.getElementById('hero-motif');
+    if(motif&&!reduce){
+      var hero=d.getElementById('hero')||motif,hv=true,user=false,tg=[].slice.call(d.querySelectorAll('[data-motif-toggle]'));
+      var sm=function(){var p=user||!hv||d.hidden;motif.classList.toggle('paused',p)};
+      if(hasIO)new IntersectionObserver(function(en){en.forEach(function(e){hv=e.isIntersecting});sm()},{threshold:0}).observe(hero);
+      d.addEventListener('visibilitychange',sm);
+      tg.forEach(function(b){
+        b.setAttribute('aria-pressed','false');
+        b.addEventListener('click',function(){user=!user;tg.forEach(function(t){t.setAttribute('aria-pressed',user?'true':'false')});sm()});
+      });
+    }
+  }catch(err){}
+})();
+</script>
+<script>
+(function(){var art=document.getElementById('path-motif');if(!art||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var seen=false;function set(){art.classList.toggle('paused',!seen||document.hidden)}
+new IntersectionObserver(function(en){en.forEach(function(e){seen=e.isIntersecting});set()},{threshold:0}).observe(art);
+document.addEventListener('visibilitychange',set)})();
+</script>
+</body>
+</html>
